@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-28"
 keywords: ["Solopreneur", "Side Projects", "Bootstrapping", "Developer Productivity", "Burnout Prevention", "Time Management", "Solo Founders", "Indie Hacking", "Micro-SaaS", "Working Professionals", "Startup OS"]
 image: "assets/banner.png"
+short: "ett4dn6"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

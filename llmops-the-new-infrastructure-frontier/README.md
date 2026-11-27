@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-22"
 keywords: ["LLMOps", "AI Infrastructure", "Machine Learning Operations", "Model Serving", "Vector Databases", "Prompt Engineering", "GPU Orchestration", "AI Engineering", "Production LLMs", "Observability", "DevOps for AI", "Enterprise GenAI"]
 image: "assets/banner.png"
+short: "mprvad3"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

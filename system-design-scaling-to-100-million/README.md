@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-22"
 keywords: ["System Design", "Scalability", "High Availability", "Database Sharding", "Distributed Caching", "Load Balancing", "Microservices", "100 Million Users", "System Architecture", "Horizontal Scaling", "Staff Engineer", "Fault Tolerance"]
 image: "assets/banner.png"
+short: "b7v7vkx"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

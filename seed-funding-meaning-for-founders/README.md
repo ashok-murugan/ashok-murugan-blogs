@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-27"
 keywords: ["Seed Funding", "Early-Stage Startups", "Venture Capital", "Angel Investors", "Startup Fundraising", "Term Sheets", "Founder Guide", "Pre-Seed vs Seed", "Dilution", "Runway Management", "Investor Pitch", "India Startup Capital"]
 image: "assets/banner.png"
+short: "gjcm2ky"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

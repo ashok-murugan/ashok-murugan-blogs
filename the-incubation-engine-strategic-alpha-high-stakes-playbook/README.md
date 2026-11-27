@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-25"
 keywords: ["Startup Incubators", "Accelerators", "Non-Dilutive Capital", "Government Grants India", "Founder Strategy", "Structural Alpha", "Venture Building", "Startup Ecosystem", "Equity Dilution", "DeepTech Incubation"]
 image: "assets/banner.png"
+short: "ehpe4as"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

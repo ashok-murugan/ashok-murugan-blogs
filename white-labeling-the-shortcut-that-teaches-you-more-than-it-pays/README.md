@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-21"
 keywords: ["White Labeling", "B2B Strategy", "Distribution Advantage", "SaaS Business Models", "Fintech Infrastructure", "Enterprise Software", "Revenue Models", "Go-To-Market", "D2C Brands", "OEM Partnerships"]
 image: "assets/banner.png"
+short: "jr7ew7n"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

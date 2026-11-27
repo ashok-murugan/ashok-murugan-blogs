@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-11-03"
 keywords: ["Model Context Protocol", "MCP", "modelcontextprotocol.io", "MCP Primitives", "MCP Tools", "MCP Resources", "MCP Prompts", "FastMCP", "Python MCP SDK", "AI Agent Workflows", "Context Injection", "Claude Desktop", "Cursor AI", "Distributed Systems", "Bengaluru Tech"]
 image: "assets/banner.png"
+short: "kg4xe4t"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

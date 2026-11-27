@@ -32,8 +32,16 @@ author: "Ashok Murugan"
 date: "YYYY-MM-DD"
 keywords: ["key-topic", "industry", "tech-stack"]
 image: "assets/banner.png"
+short: "k3x9mpq"   # optional, see below
 ---
 ```
+
+**`short` (optional):** the short-link key for this post on `go.ashokmurugan.com`.
+- The key is registered in `ashokmurugan-go/links.json` (`"<key>": { "to": "https://blogs.ashokmurugan.com/<slug>" }`).
+  Use a random 7-character lowercase key, not a meaningful word.
+- The blog's **Copy link** button copies `https://go.ashokmurugan.com/<short>` when this field is present,
+  and the plain `https://blogs.ashokmurugan.com/<slug>` URL when it is not.
+- Register the key in the redirector first (or in the same push), so a copied link never points at nothing.
 
 ### 2.2 Branding & Headers
 - **Banner:** Start with the banner image centered at 80% width.

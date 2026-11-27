@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-25"
 keywords: ["Company Registration India", "Startup India", "Pvt Ltd vs LLP", "Sole Proprietorship", "One Person Company", "OPC", "Founder Guide India", "Moonlighting in Tech", "Ministry of Corporate Affairs", "MCA India", "Bengaluru Startups", "India Startup Ecosystem", "Legal Tech", "Company Incorporation"]
 image: "assets/banner.png"
+short: "ghqb2pb"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-30"
 keywords: ["Product Strategy", "Product-Market Fit", "Retention", "User Dependence", "Startup Growth", "Critical Infrastructure", "B2B SaaS", "Product Management", "AI Startups", "Switching Costs", "Enterprise Software", "Tech Entrepreneurship"]
 image: "assets/banner.png"
+short: "hzxgnxz"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

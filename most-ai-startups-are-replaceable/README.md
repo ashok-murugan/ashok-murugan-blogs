@@ -5,6 +5,7 @@ author: "Ashok Murugan"
 date: "2026-01-29"
 keywords: ["AI Startups", "AI Moats", "AI Wrappers", "Defensibility", "Product Strategy", "Enterprise SaaS", "Startup Survival", "Generative AI Products", "Proprietary Data", "Workflow Integration", "Venture Capital"]
 image: "assets/banner.png"
+short: "juhykyt"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"
