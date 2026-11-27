@@ -1,7 +1,7 @@
 ## Table of Contents
 
 1. [Introduction — Why Big O Basics Fail in Senior Interviews](#introduction--why-big-o-basics-fail-in-senior-interviews)
-   - [How to use the self-tests](#how-to-use-the-self-tests)
+   - [How to use this guide](#how-to-use-this-guide)
 2. [Loops and Multiple Input Variables](#loops-and-multiple-input-variables)
    - [Pattern 1: Dependent Nested Loops](#pattern-1-dependent-nested-loops)
    - [Pattern 2: Halving and Doubling Loops](#pattern-2-halving-and-doubling-loops)

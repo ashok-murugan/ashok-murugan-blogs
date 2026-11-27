@@ -1,5 +1,5 @@
 ---
-title: "Time and Space Complexity in DSA Interviews: The Complete Java, Python, and C++ Field Guide"
+title: "Time and Space Complexity in DSA Interviews: The Complete Field Guide"
 description: "Master the 13 time and space complexity patterns, hidden language traps, and amortized bounds tested in MAANG DSA interviews, with click-to-reveal self-tests."
 author: "Ashok Murugan"
 date: "2026-11-27"
@@ -20,11 +20,13 @@ Every candidate can say that a nested loop is `O(n²)`. Senior interviews go one
 
 The gap is rarely theory. It is **hidden cost**: a copy you did not see, a stack frame you did not count, or a second input variable you folded into `n`. Those are the points where a correct answer turns into a hire or a no-hire.
 
-This guide walks through **13 patterns** in four groups. Java is the primary language, because it is the one most interview loops default to. Python and C++ appear wherever their behavior differs enough to change the answer.
+This guide walks through **13 patterns** in four groups. Every snippet is available in Java, Python, and C++, and the language differences that change the answer are called out in the reveal blocks.
 
 > **Mental model:** Complexity is not a property of the algorithm in the abstract. It is a property of the algorithm **plus the operations your language hides inside each line**.
 
-### How to use the self-tests
+### How to use this guide
+
+Above each code block you will find language tabs. Pick Java, Python, or C++ and the snippet switches. Your choice is remembered for the rest of the page.
 
 Each pattern ends with a collapsed block. Read the code, commit to an answer for time and space, then open the block to check yourself.
 
@@ -49,6 +51,8 @@ Most complexity mistakes in this group come from counting loops instead of count
 
 When the inner loop starts from the outer index, the work shrinks on every pass. This is the **triangular pattern**, and it still sums to a quadratic.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
 for (int i = 0; i < n; i++) {
     for (int j = i + 1; j < n; j++) {
@@ -57,6 +61,22 @@ for (int i = 0; i < n; i++) {
 }
 ```
 
+```python
+for i in range(n):
+    for j in range(i + 1, n):
+        pass  # work
+```
+
+```cpp
+for (int i = 0; i < n; i++) {
+    for (int j = i + 1; j < n; j++) {
+        // work
+    }
+}
+```
+
+</div>
+
 What is the time and space complexity?
 
 <details class="complexity-reveal">
@@ -64,7 +84,7 @@ What is the time and space complexity?
 
 - **Time Complexity:** `O(n²)`. The inner loop runs `(n-1) + (n-2) + ... + 1 = n(n-1)/2` times. Half of `n²` is still `n²` once constants are dropped.
 - **Space Complexity:** `O(1)`. Only the two loop counters are allocated.
-- **Language Nuance:** none. The same loop in Python (`for j in range(i + 1, n)`) and C++ has the identical bound.
+- **Language Nuance:** none. All three languages have the identical bound.
 
 </details>
 
@@ -72,11 +92,28 @@ What is the time and space complexity?
 
 A loop that multiplies or divides its counter by a constant runs a logarithmic number of times, not a linear one.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
 for (int i = 1; i < n; i *= 2) {
     // work
 }
 ```
+
+```python
+i = 1
+while i < n:
+    # work
+    i *= 2
+```
+
+```cpp
+for (int i = 1; i < n; i *= 2) {
+    // work
+}
+```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
@@ -92,10 +129,26 @@ for (int i = 1; i < n; i *= 2) {
 
 When a function receives two collections, they are **two different variables**. Never rename `m` to `n` to make the answer look tidy.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
 for (int x : arrA) { /* work */ }   // arrA has n items
 for (int y : arrB) { /* work */ }   // arrB has m items
 ```
+
+```python
+for x in arr_a:      # arr_a has n items
+    pass             # work
+for y in arr_b:      # arr_b has m items
+    pass             # work
+```
+
+```cpp
+for (int x : arrA) { /* work */ }   // arrA has n items
+for (int y : arrB) { /* work */ }   // arrB has m items
+```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
@@ -118,6 +171,8 @@ This is the group that separates memorized answers from real understanding. A si
 
 A `while` inside a `for` does not automatically mean `O(n²)`. What matters is the **total movement** of the inner pointer across the entire run.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
 int left = 0;
 for (int right = 0; right < n; right++) {
@@ -126,6 +181,24 @@ for (int right = 0; right < n; right++) {
     }
 }
 ```
+
+```python
+left = 0
+for right in range(n):
+    while condition_invalid(left, right):
+        left += 1
+```
+
+```cpp
+int left = 0;
+for (int right = 0; right < n; right++) {
+    while (conditionInvalid(left, right)) {
+        left++;
+    }
+}
+```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
@@ -138,10 +211,12 @@ for (int right = 0; right < n; right++) {
 
 ### Pattern 5: String Concatenation Traps
 
-Strings are immutable in Java, so every `+=` allocates a new string and copies the old content. The costs `1 + 2 + ... + n` add up to a quadratic.
+Strings are immutable in Java and Python, so a naive `+=` can allocate a new string and copy the old content on every iteration. The costs `1 + 2 + ... + n` add up to a quadratic.
+
+<div class="code-tabs" data-langs="Java|Python|C++">
 
 ```java
-// Bad: O(n^2)
+// Bad: O(n^2), a new String of size 1, 2, ..., n each time
 String res = "";
 for (int i = 0; i < n; i++) {
     res += "a";
@@ -154,28 +229,39 @@ for (int i = 0; i < n; i++) {
 }
 ```
 
-Python and C++ differ in important ways, so compare them before you answer.
-
 ```python
-# Python: build a list, join once
+# Risky: O(n^2) in general (CPython may optimize it, but do not rely on that)
+res = ""
+for _ in range(n):
+    res += "a"
+
+# Good: O(n), build a list and join once
 parts = []
 for _ in range(n):
     parts.append("a")
-res = "".join(parts)          # O(n)
+res = "".join(parts)
 ```
 
 ```cpp
-// C++: s = s + 'a' builds a temporary every time
+// Bad: s = s + 'a' builds a temporary string every time, O(n) each
+std::string bad;
+for (int i = 0; i < n; i++) {
+    bad = bad + 'a';
+}
+
+// Good: append in place, amortized O(1) each
 std::string s;
 for (int i = 0; i < n; i++) {
-    s += 'a';                 // amortized O(1); s = s + 'a' would be O(n) each
+    s += 'a';
 }
 ```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
 
-- **Time Complexity:** `O(n²)` for Java `String +=` in a loop. `O(n)` with `StringBuilder`, a list plus `"".join()`, or C++ `s += c`.
+- **Time Complexity:** `O(n²)` for the bad versions. `O(n)` with `StringBuilder`, a list plus `"".join()`, or C++ `s += c`.
 - **Space Complexity:** `O(n)` for the final string. The bad version also creates `O(n²)` total garbage over its lifetime.
 - **Language Nuance:** CPython sometimes optimizes `str +=` in place when nothing else references the string. That is an implementation detail, not a guarantee, so interviewers expect `"".join()`. In C++, `s += c` appends in place but `s = s + c` does not.
 
@@ -185,10 +271,24 @@ for (int i = 0; i < n; i++) {
 
 Sorting numbers costs `O(n log n)` comparisons because each comparison is `O(1)`. Strings break that assumption.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
 // n words, each at most k characters long
 Arrays.sort(words);
 ```
+
+```python
+# n words, each at most k characters long
+words.sort()
+```
+
+```cpp
+// n words, each at most k characters long
+std::sort(words.begin(), words.end());
+```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
@@ -203,18 +303,22 @@ Arrays.sort(words);
 
 Taking a piece of a string looks like pointer arithmetic. In most languages it is a copy.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
-String sub = s.substring(l, r);   // Java 7u6 and later
+String sub = s.substring(l, r);   // Java 7u6 and later: copies
 ```
 
 ```python
-sub = s[l:r]                      # Python slice
+sub = s[l:r]                      # slice: copies
 ```
 
 ```cpp
-std::string sub = s.substr(l, r - l);     // copy
-std::string_view view(s.data() + l, r - l); // C++17 view, no copy
+std::string sub = s.substr(l, r - l);        // copies
+std::string_view view(s.data() + l, r - l);  // C++17 view, no copy
 ```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
@@ -227,7 +331,7 @@ std::string_view view(s.data() + l, r - l); // C++17 view, no copy
 
 ## Recursion, Trees, Graphs, and Dynamic Programming
 
-Recursion hides space in the **call stack**. If you only count the arrays you declared, you will undercount every recursive solution.
+Recursion hides space in the call stack. If you only count the arrays you declared, you will undercount every recursive solution.
 
 <p align="center">
   <img src="assets/recursion-tree-and-stack.png" alt="Balanced and skewed tree stack depth, the subsets recursion tree with leaf copies, and a dynamic programming grid" width="85%" />
@@ -235,7 +339,9 @@ Recursion hides space in the **call stack**. If you only count the arrays you de
 
 ### Pattern 8: Recursion Call Stack Space in Trees
 
-The stack depth equals the height of the tree, not the number of nodes.
+The stack depth equals the tree's height, not the number of nodes.
+
+<div class="code-tabs" data-langs="Java|Python|C++">
 
 ```java
 int maxDepth(TreeNode root) {
@@ -243,6 +349,22 @@ int maxDepth(TreeNode root) {
     return 1 + Math.max(maxDepth(root.left), maxDepth(root.right));
 }
 ```
+
+```python
+def max_depth(root):
+    if root is None:
+        return 0
+    return 1 + max(max_depth(root.left), max_depth(root.right))
+```
+
+```cpp
+int maxDepth(TreeNode* root) {
+    if (root == nullptr) return 0;
+    return 1 + std::max(maxDepth(root->left), maxDepth(root->right));
+}
+```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
@@ -257,6 +379,8 @@ int maxDepth(TreeNode root) {
 
 Count the **leaves**, then count what each leaf costs. The subsets problem has `2^n` leaves, and every leaf copies a list.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
 void subsets(int idx, List<Integer> cur, List<List<Integer>> ans, int[] nums) {
     if (idx == nums.length) {
@@ -270,28 +394,87 @@ void subsets(int idx, List<Integer> cur, List<List<Integer>> ans, int[] nums) {
 }
 ```
 
+```python
+def subsets(idx, cur, ans, nums):
+    if idx == len(nums):
+        ans.append(cur[:])   # O(n) copy at each leaf
+        return
+    cur.append(nums[idx])
+    subsets(idx + 1, cur, ans, nums)
+    cur.pop()
+    subsets(idx + 1, cur, ans, nums)
+```
+
+```cpp
+void subsets(int idx, vector<int>& cur, vector<vector<int>>& ans, const vector<int>& nums) {
+    if (idx == (int)nums.size()) {
+        ans.push_back(cur);   // O(n) copy at each leaf
+        return;
+    }
+    cur.push_back(nums[idx]);
+    subsets(idx + 1, cur, ans, nums);
+    cur.pop_back();
+    subsets(idx + 1, cur, ans, nums);
+}
+```
+
+</div>
+
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
 
 - **Time Complexity:** `O(n * 2^n)`. There are `2^n` leaves and each performs an `O(n)` copy. Saying `O(2^n)` forgets the copy.
-- **Space Complexity:** `O(n)` auxiliary for the recursion stack and the `cur` list, excluding the output. The output itself holds `O(n * 2^n)` values.
-- **Language Nuance:** none. Python `ans.append(cur[:])` and C++ `ans.push_back(cur)` copy in exactly the same way.
+- **Space Complexity:** `O(n)` auxiliary for the recursion stack and the `cur` list, **excluding** the output. The output itself holds `O(n * 2^n)` values.
+- **Language Nuance:** none. Python `cur[:]` and C++ `push_back(cur)` copy in exactly the same way as Java's `new ArrayList<>(cur)`.
 
 </details>
 
 ### Pattern 10: Memoization and the DP Formula
 
-Every dynamic programming answer reduces to one sentence: **states times work per state**.
+Every dynamic programming answer reduces to one sentence: **states times work per state**. This example is the longest common subsequence of two strings.
+
+<div class="code-tabs" data-langs="Java|Python|C++">
 
 ```java
-// 2D table, O(1) transition per cell
+// a has n chars, b has m chars; O(1) transition per cell
 int[][] dp = new int[n + 1][m + 1];
 for (int i = 1; i <= n; i++) {
     for (int j = 1; j <= m; j++) {
-        dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        if (a.charAt(i - 1) == b.charAt(j - 1)) {
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+        } else {
+            dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+        }
     }
 }
 ```
+
+```python
+# a has n chars, b has m chars; O(1) transition per cell
+dp = [[0] * (m + 1) for _ in range(n + 1)]
+for i in range(1, n + 1):
+    for j in range(1, m + 1):
+        if a[i - 1] == b[j - 1]:
+            dp[i][j] = dp[i - 1][j - 1] + 1
+        else:
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])
+```
+
+```cpp
+// a has n chars, b has m chars; O(1) transition per cell
+vector<vector<int>> dp(n + 1, vector<int>(m + 1, 0));
+for (int i = 1; i <= n; i++) {
+    for (int j = 1; j <= m; j++) {
+        if (a[i - 1] == b[j - 1]) {
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+        } else {
+            dp[i][j] = max(dp[i - 1][j], dp[i][j - 1]);
+        }
+    }
+}
+```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
@@ -306,15 +489,64 @@ for (int i = 1; i <= n; i++) {
 
 A visited set turns an exponential search into a linear one, because each vertex is processed once.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
-// BFS or DFS with a visited set
-// each vertex enqueued once, each edge inspected once (twice if undirected)
+// BFS over an adjacency list with V vertices
+boolean[] visited = new boolean[V];
+Deque<Integer> queue = new ArrayDeque<>();
+queue.add(start);
+visited[start] = true;
+while (!queue.isEmpty()) {
+    int u = queue.poll();
+    for (int v : adj.get(u)) {
+        if (!visited[v]) {
+            visited[v] = true;
+            queue.add(v);
+        }
+    }
+}
 ```
+
+```python
+# BFS over an adjacency list with V vertices
+from collections import deque
+
+visited = [False] * V
+queue = deque([start])
+visited[start] = True
+while queue:
+    u = queue.popleft()
+    for v in adj[u]:
+        if not visited[v]:
+            visited[v] = True
+            queue.append(v)
+```
+
+```cpp
+// BFS over an adjacency list with V vertices
+vector<bool> visited(V, false);
+queue<int> q;
+q.push(start);
+visited[start] = true;
+while (!q.empty()) {
+    int u = q.front();
+    q.pop();
+    for (int v : adj[u]) {
+        if (!visited[v]) {
+            visited[v] = true;
+            q.push(v);
+        }
+    }
+}
+```
+
+</div>
 
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
 
-- **Time Complexity:** `O(V + E)`. For an `R x C` grid with 4-directional moves this becomes `O(R * C)`, since each cell has at most 4 edges.
+- **Time Complexity:** `O(V + E)`. Each vertex is enqueued once and each edge is inspected once (twice if undirected). For an `R x C` grid with 4-directional moves this becomes `O(R * C)`, since each cell has at most 4 edges.
 - **Space Complexity:** `O(V)` for the visited structure plus the queue or recursion stack. For grids, `O(R * C)`.
 - **Language Nuance:** recursive DFS on a grid can reach depth `R * C`, which overflows the stack in Python and Java for large inputs. Prefer an explicit stack or BFS there.
 
@@ -332,6 +564,8 @@ The last group is about what you choose to count, and what you say out loud befo
 
 Keeping a heap capped at `k` is cheaper than sorting everything when `k` is much smaller than `n`.
 
+<div class="code-tabs" data-langs="Java|Python|C++">
+
 ```java
 PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 for (int num : nums) {
@@ -344,6 +578,7 @@ for (int num : nums) {
 
 ```python
 import heapq
+
 heap = []
 for num in nums:
     heapq.heappush(heap, num)
@@ -359,6 +594,8 @@ for (int num : nums) {
 }
 ```
 
+</div>
+
 <details class="complexity-reveal">
   <summary>Click to Reveal Time and Space Complexity</summary>
 
@@ -373,7 +610,7 @@ for (int num : nums) {
 Space questions are usually about **auxiliary space**, the extra memory your algorithm allocates beyond the input.
 
 - **Input space** is excluded. You were given it.
-- **Auxiliary space** is always counted: extra data structures and the recursion call stack.
+- **Auxiliary space** is always counted: extra data structures **and** the recursion call stack.
 - **Output space** is usually excluded, unless the interviewer asks for total space.
 
 <details class="complexity-reveal">
