@@ -16,9 +16,6 @@ Welcome to my personal blog collection. Here, I share insights on startups, tech
 ### [Company Registration Options in India: A Practical Guide](./company-registration-options-india/README.md)
 *A simple, working-professional-friendly guide on when and how to register your side project as a startup in India, while managing moonlighting risks.*
 
-### [Distributed Consistency: Beyond the CAP Theorem](./distributed-consistency-beyond-cap/README.md)
-*Why the CAP theorem is often misunderstood in modern engineering and how to navigate PACELC for real-world distributed systems.*
-
 ### [From Demo to Dependence: The Moment a Product Becomes Unavoidable](./from-demo-to-dependence-the-moment-a-product-becomes-unavoidable/README.md)
 *Understanding the shift from "cool tool" to "critical infrastructure" and why most startups fail to bridge the gap.*
 
@@ -54,9 +51,6 @@ Welcome to my personal blog collection. Here, I share insights on startups, tech
 
 ### [What Seed Funding Actually Means for Founders](./seed-funding-meaning-for-founders/README.md)
 *A founder-first guide to understanding seed funding as a test of judgment and a mechanism for proving core hypotheses.*
-
-### [Zero Trust Architecture Deep Dive](./zero-trust-architecture-deep-dive/README.md)
-*Moving beyond the perimeter: How to implement Zero Trust at the network and application layer.*
 
 
 ---
