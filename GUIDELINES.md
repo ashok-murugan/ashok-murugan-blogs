@@ -36,6 +36,13 @@ short: "k3x9mpq"   # optional, see below
 ---
 ```
 
+**`tweet` / `series_tweet` (optional):** where the post header's **Comment on X** button replies.
+- `tweet: "<id or tweet URL>"` is this post's own announcement tweet. `series_tweet` is the shared tweet of a series
+  (set the same value in every part). The root `README.md` `tweet` is the default (the blogs launch tweet).
+- Order: `tweet`, then `series_tweet`, then the root default. The button opens X's reply box with the post's short
+  link prefilled, no hashtags.
+- Add the field after you post that tweet (the tweet itself is drafted in the workspace `tweets/` folder).
+
 **`short` (optional):** the short-link key for this post on `go.ashokmurugan.com`.
 - The key is registered in `ashokmurugan-go/links.json` (`"<key>": { "to": "https://blogs.ashokmurugan.com/<slug>" }`).
   Use a random 7-character lowercase key, not a meaningful word.
