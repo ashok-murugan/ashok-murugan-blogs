@@ -6,6 +6,7 @@ date: "2026-11-09"
 keywords: ["Model Context Protocol", "MCP", "modelcontextprotocol.io", "Enterprise AI Architecture", "Semantic Tool Routing", "MCP Mesh", "Server-Sent Events", "SSE Transport", "AI Agent Gateway", "Vector Search Tool Selection", "Distributed Systems", "Bengaluru Tech"]
 image: "assets/banner.png"
 short: "kt5yzwa"
+series_tweet: "2121977805726789980"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

@@ -6,6 +6,7 @@ date: "2026-11-16"
 keywords: ["Model Context Protocol", "MCP", "modelcontextprotocol.io", "AI Agent Engineering", "Partial Writes", "Read-Back Verification", "Fault Tolerance", "Sidecar Processes", "Distributed Transactions", "AI Reliability", "Bengaluru Tech"]
 image: "assets/banner.png"
 short: "s8nfw76"
+series_tweet: "2121977805726789980"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

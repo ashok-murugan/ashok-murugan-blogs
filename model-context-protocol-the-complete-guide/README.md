@@ -6,6 +6,7 @@ date: "2026-11-10"
 keywords: ["Model Context Protocol", "MCP", "modelcontextprotocol.io", "MCP Guide", "MCP Architecture", "AI Agents", "FastMCP", "JSON-RPC 2.0", "Enterprise AI Architecture", "Semantic Tool Routing", "AI Platform Engineering", "Bengaluru Tech"]
 image: "assets/banner.png"
 short: "hb5uhef"
+tweet: "2121977805726789980"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

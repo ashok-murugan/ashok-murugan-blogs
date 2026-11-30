@@ -6,6 +6,7 @@ date: "2026-11-05"
 keywords: ["Model Context Protocol", "MCP", "modelcontextprotocol.io", "JSON-RPC 2.0", "Stdio Transport", "OS Pipes", "Process Multiplexing", "Bidirectional RPC", "AI Agents", "Subprocess Management", "Distributed Systems", "Bengaluru Tech"]
 image: "assets/banner.png"
 short: "5f4zc7r"
+series_tweet: "2121977805726789980"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

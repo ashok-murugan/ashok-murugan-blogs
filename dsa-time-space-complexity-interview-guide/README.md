@@ -6,6 +6,7 @@ date: "2026-11-27"
 keywords: ["time-complexity", "space-complexity", "big-o", "dsa-interview", "java", "amortized-analysis", "interview-preparation"]
 image: "assets/banner.png"
 short: "9wxzadu"
+tweet: "2126388976215109761"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

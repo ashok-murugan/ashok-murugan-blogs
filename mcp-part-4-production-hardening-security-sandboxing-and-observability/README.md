@@ -6,6 +6,7 @@ date: "2026-11-07"
 keywords: ["Model Context Protocol", "MCP", "modelcontextprotocol.io", "AI Agent Security", "Prompt Injection", "Confused Deputy Attack", "Container Sandboxing", "Docker Seccomp", "OpenTelemetry", "Distributed Tracing", "SRE", "Bengaluru Tech"]
 image: "assets/banner.png"
 short: "gry2s9q"
+series_tweet: "2121977805726789980"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"

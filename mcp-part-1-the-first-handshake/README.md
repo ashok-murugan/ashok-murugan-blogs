@@ -6,6 +6,7 @@ date: "2026-11-01"
 keywords: ["Model Context Protocol", "MCP", "modelcontextprotocol.io", "MCP Tutorial", "FastMCP", "Python MCP SDK", "AI Agents", "LLM Tool Calling", "JSON-RPC 2.0", "Anthropic Claude", "Cursor AI", "Stdio Transport", "AI Systems Architecture", "Developer Tools", "Bengaluru Tech"]
 image: "assets/banner.png"
 short: "wh7jpjq"
+series_tweet: "2121977805726789980"
 language: "en-IN"
 geo_region: "IN-KA"
 geo_placename: "Bengaluru, India"
