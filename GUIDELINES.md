@@ -127,7 +127,10 @@ Write as a **Staff Engineer / Product Founder**.
 - **Pragmatic:** Focus on results and efficiency.
 
 ### 5.2 Stylistic Rules
-- **Short Paragraphs:** 2-5 sentences max.
+- **Short Paragraphs:** 2-3 sentences (3-4 lines on screen) is the target, 5 sentences max. Use a bold lead-in for a long run of points.
+- **TL;DR:** Long posts start with a short "TL;DR" or "What you'll learn" (2-4 bullets) right after the banner.
+- **Diagram captions:** Put a one-line italic caption under every diagram saying what to notice.
+- **Series naming:** Series parts use the slug pattern `<series>-part-<n>-<title>` (for example `mcp-part-3-...`); the portal builds Previous/Next links from it.
 - **Bold for Emphasis:** Use bold for key terms or core insights.
 - **Blockquotes:** Use for "Mental Models" or "North Star" quotes.
 - **Lists:** Use bullets for features/benefits to improve scannability.
