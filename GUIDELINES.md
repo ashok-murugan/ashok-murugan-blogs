@@ -121,7 +121,7 @@ The blog portal design system is anchored in a strict, intentional **Red-Green-B
 ## 5. Tone of Voice
 
 ### 5.1 The Persona
-Write as a **Staff Engineer / Product Founder**. 
+Write as a **Senior Engineer / Product Founder**. 
 - **Analytical:** Show the trade-offs.
 - **Truth-seeking:** Don't just follow trends; explain why they work (or don't).
 - **Pragmatic:** Focus on results and efficiency.
