@@ -15,10 +15,6 @@ geo_placename: "Bengaluru, India"
   <img src="assets/banner.png" alt="Solopreneur working peacefully at night" width="80%">
 </p>
 
-# The Solopreneur Operating System: How Working Professionals Build Startups Without Burning Out
-
----
-
 ## Introduction — Why Smart Side Projects Quietly Die
 
 Most side projects don't fail dramatically.

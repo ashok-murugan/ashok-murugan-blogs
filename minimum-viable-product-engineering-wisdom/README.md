@@ -102,7 +102,7 @@ Theory is nice. Let's look at how real companies — ones you've heard of and pr
 
 ---
 
-### 🏠 Airbnb — MVP as Manual Operations
+### Airbnb — MVP as Manual Operations
 
 <p align="center">
   <img src="assets/airbnb.png" alt="Airbnb's Early MVP Journey" width="80%" />
@@ -127,7 +127,7 @@ They delayed solving scaling problems until **demand was proven**. Building a fr
 
 ---
 
-### 📦 Dropbox — MVP as a Demo, Not a Product
+### Dropbox — MVP as a Demo, Not a Product
 
 <p align="center">
   <img src="assets/dropbox.png" alt="Dropbox Video Demo MVP" width="80%" />
@@ -150,7 +150,7 @@ Sometimes the best MVP **avoids engineering entirely** — until the riskiest as
 
 ---
 
-### 💳 Stripe — MVP as One Killer Developer Workflow
+### Stripe — MVP as One Killer Developer Workflow
 
 <p align="center">
   <img src="assets/stripe.png" alt="Stripe's Developer Experience" width="80%" />

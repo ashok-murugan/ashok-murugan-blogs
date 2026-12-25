@@ -79,7 +79,9 @@ Instantly, your AI client disconnects with a fatal JSON parsing error. What happ
 
 ## The Three-Phase Handshake — How Programs Introduce Themselves
 
-Before an AI can ask your server to do anything, the protocol mandates a **Three-Phase Connection Handshake** as defined in the [MCP Lifecycle Specification](https://modelcontextprotocol.io/specification/architecture#lifecycle):
+Before an AI can ask your server to do anything, the protocol mandates a **Three-Phase Connection Handshake** as defined in the [MCP Lifecycle Specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle):
+
+> **Version note (December 2026):** The `initialize` handshake below belongs to protocol versions up to `2025-11-25`. The [2026-07-28 revision](https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning) made MCP stateless and removed it: every request now carries its own protocol version and capabilities. Servers can support both styles, so the handshake still matters wherever older clients and servers are in use.
 
 <p align="center">
   <img src="assets/handshake-sequence.png" alt="The 3-Phase Model Context Protocol Handshake" width="85%" />
@@ -147,7 +149,7 @@ To keep our focus strictly on the protocol, our Python adapter connects to a bac
 The official Python SDK provides a high-level, declarative framework called **FastMCP**, detailed extensively in the official documentation:
 * [Official MCP Server Quickstart](https://modelcontextprotocol.io/quickstart/server) — Step-by-step tutorial for building a server in Python.
 * [Official Python SDK Repository](https://github.com/modelcontextprotocol/python-sdk) — Core SDK code, FastMCP implementation, and type definitions.
-* [MCP Architecture & Server Concepts](https://modelcontextprotocol.io/docs/concepts/servers) — The formal specification of server lifecycles, capability maps, and protocol states.
+* [MCP Server Concepts](https://modelcontextprotocol.io/docs/learn/server-concepts) — How servers expose tools, resources, and prompts to a client.
 * [Tools Protocol Specification](https://modelcontextprotocol.io/docs/concepts/tools) — How tools are declared, schema-validated, and invoked by LLMs.
 * [Transports Specification](https://modelcontextprotocol.io/docs/concepts/transports) — Mechanics of `stdio` OS pipes vs remote `sse` transports.
 * [MCP Inspector Debugger](https://modelcontextprotocol.io/docs/tools/inspector) — Official web developer tool to test and inspect your server without configuring an IDE.
@@ -225,7 +227,7 @@ if __name__ == "__main__":
 The code above demonstrates the standard patterns documented in the official [modelcontextprotocol.io](https://modelcontextprotocol.io/) specification:
 
 1. **Declarative Server Lifecycle** ([FastMCP Quickstart](https://modelcontextprotocol.io/quickstart/server)):  
-   Calling `FastMCP("task-manager")` instantiates the session manager. As explained in the [Server Concepts Documentation](https://modelcontextprotocol.io/docs/concepts/servers), it encapsulates capability negotiation, message routing, and graceful shutdown loops without requiring manual JSON-RPC dispatch tables.
+   Calling `FastMCP("task-manager")` instantiates the session manager. As explained in the [Python SDK documentation](https://github.com/modelcontextprotocol/python-sdk), it encapsulates capability negotiation, message routing, and graceful shutdown loops without requiring manual JSON-RPC dispatch tables.
 2. **Dynamic Tool Schema Reflection** ([Tools Concept Guide](https://modelcontextprotocol.io/docs/concepts/tools)):  
    When decorating functions with `@mcp.tool()`, the SDK inspects your function signature, type annotations (`title: str`, `status: Optional[str]`), and docstring. As documented in the [Tools Specification](https://modelcontextprotocol.io/docs/concepts/tools), FastMCP automatically converts them into an OpenAPI/JSON-Schema-compliant parameter definition returned during the `tools/list` handshake.
 3. **Transport Stream Binding** ([Transports Specification](https://modelcontextprotocol.io/docs/concepts/transports#stdio)):  

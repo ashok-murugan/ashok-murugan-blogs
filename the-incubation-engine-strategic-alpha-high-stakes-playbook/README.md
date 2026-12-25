@@ -15,8 +15,7 @@ geo_placename: "Bengaluru, India"
   <img src="assets/banner.png" alt="The Incubation Engine" width="80%" />
 </p>
 
-# 🚀 The Incubation Engine  
-### Strategic Capital, Structural Alpha, and the High-Stakes Founder's Playbook
+## Strategic Capital, Structural Alpha, and the High-Stakes Founder's Playbook
 
 In the noise of the venture-led "growth at all costs" era, the fundamental purpose of incubation has been obscured by brochure-ware and surface-level networking. For the high-stakes founder—those building deep-tech, complex SaaS, or regulated hardware—incubation is not about "perks"; it is a **strategic maneuver to manufacture structural alpha**.
 

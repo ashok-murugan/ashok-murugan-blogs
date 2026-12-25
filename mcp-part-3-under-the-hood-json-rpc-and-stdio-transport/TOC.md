@@ -16,7 +16,7 @@
   - [Case A: Protocol Errors (Wire-Level JSON-RPC Failure)](#case-a-protocol-errors-wire-level-json-rpc-failure)
   - [Case B: Domain Errors (Tool Execution Failures)](#case-b-domain-errors-tool-execution-failures)
 - [Zero-Dependency Implementation: Building a Pure Standard-Library Host & Server](#zero-dependency-implementation-building-a-pure-standard-library-host--server)
-  - [1. The Low-Level Host Client (raw_mcp_client.py)](#1-the-low-level-host-client-rawmcpclientpy)
-  - [2. The Low-Level Server (raw_stdio_server.py)](#2-the-low-level-server-rawstdioserverpy)
+  - [1. The Low-Level Host Client (raw_mcp_client.py)](#1-the-low-level-host-client-raw_mcp_clientpy)
+  - [2. The Low-Level Server (raw_stdio_server.py)](#2-the-low-level-server-raw_stdio_serverpy)
 - [Architectural Takeaways](#architectural-takeaways)
 

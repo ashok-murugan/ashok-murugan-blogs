@@ -15,7 +15,7 @@ geo_placename: "Bengaluru, India"
   <img src="assets/banner.png" alt="Company Registration Options in India banner" width="80%" />
 </p>
 
-# Company Registration Options in India
+## Introduction
 
 If you’re a working professional thinking about starting something on the side, the first confusing question is always:
 

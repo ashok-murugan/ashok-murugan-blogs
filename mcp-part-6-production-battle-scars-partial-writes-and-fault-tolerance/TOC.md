@@ -1,7 +1,6 @@
 ## Table of Contents
 
 1. [Introduction — The Illusion of the Happy Path](#introduction--the-illusion-of-the-happy-path)
-   - [The Foundational Canon vs Production Field Notes](#the-foundational-canon-vs-production-field-notes)
    - [The Post That Sparked It All Emilio Ranucolis Field Report](#the-post-that-sparked-it-all-emilio-ranucolis-field-report)
 2. [The Anatomy of a Silent Failure Mode](#the-anatomy-of-a-silent-failure-mode)
    - [Why Sidecars and Subprocesses Die Mid-Write](#why-sidecars-and-subprocesses-die-mid-write)
@@ -19,6 +18,4 @@
    - [Why Autonomous Agents Retry](#why-autonomous-agents-retry)
    - [De-duplicating Agent Mutations](#de-duplicating-agent-mutations)
 7. [Production Implementation verified_handler.py](#production-implementation-verified_handlerpy)
-   - [End-to-End Walkthrough](#end-to-end-walkthrough)
-   - [Audit Log Telemetry to Stderr](#audit-log-telemetry-to-stderr)
 8. [Conclusion](#conclusion)
